@@ -72,3 +72,7 @@ define price_tier/ group "Price Tier";
 define region/group "Region"; 
 define country/dispaly "Country"; 
 run; 
+/* reg on data where year = 2024 */
+proc reg data = work.gas plots = diagnostics;
+where year = 2024; 
+model gasoline_2024usd = tax_pct_of_pump_price inflation_deflator_2024; 
